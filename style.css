@@ -1,0 +1,318 @@
+@font-face{font-family:'IBM Plex Mono';src:url(plex-mono.woff2) format('woff2');font-weight:500;font-display:swap}
+@font-face{font-family:DM;src:url(dm.woff2);font-weight:100 900;font-display:swap}
+@font-face{font-family:Display;src:url(title.woff2);font-weight:800;font-display:swap}
+:root{
+ --bg:#101112;--ink:#f7f6ee;--accent:#c0fc38;--line:#393b3d;--secondary:#b8b8b8;
+ --mono:'IBM Plex Mono','Courier New',monospace;
+ --display:Display,Impact,'Avenir Next Condensed','Arial Narrow',sans-serif;
+ color-scheme:dark;
+ --section-columns:36% 1fr;
+ --section-space:clamp(60px,7.5vw,116px)
+}
+
+/* Base */
+*{box-sizing:border-box}
+/* Stops iPhones enlarging some paragraphs and not others when held sideways. */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{color:var(--ink);background:var(--bg);font:1rem/1.55 DM,sans-serif;width:min(89%,1440px);margin:auto}
+a,button{color:inherit;text-decoration:none}
+button{font:inherit;border:0;background:none;padding:0;cursor:pointer}
+a:hover{color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+h1,h2,h3{margin:0;font-family:var(--display);font-weight:800;text-transform:uppercase;line-height:.93;letter-spacing:-.025em}
+h1{font-size:min(10.5vw,168px);line-height:.87;margin:.12em 0 0 -.028em}
+h2{font-size:clamp(3rem,5vw,5rem)}
+h3{font-size:clamp(2.1rem,3vw,3.5rem)}
+p{font-size:clamp(1.05rem,1.38vw,1.3rem);max-width:60ch;margin:1em 0;text-wrap:pretty}
+small{display:block;font:500 .875rem/1.45 var(--mono);letter-spacing:.045em;text-transform:uppercase}
+
+/* Navigation */
+nav,.brand,.bar,footer div{display:flex;align-items:center}
+nav{gap:3vw;padding:24px 0;font-weight:600;border-bottom:1px solid var(--line)}
+.brand{margin-right:auto;font-size:1.28rem;letter-spacing:-.045em;gap:14px}
+.brand i{background:var(--accent);width:31px;height:31px;clip-path:polygon(0 33%,33% 33%,33% 0,67% 0,67% 33%,100% 33%,100% 67%,67% 67%,67% 100%,33% 100%,33% 67%,0 67%)}
+.contact{padding:10px 22px;border-radius:5px;background:var(--accent);color:var(--bg)}
+.contact:hover{background:white;color:var(--bg)}
+
+/* Header */
+header{display:grid;grid-template-columns:41% 57%;justify-content:space-between;align-items:center;padding:4vw 0}
+header p{max-width:44ch;font-size:clamp(1.08rem,1.35vw,1.35rem);letter-spacing:-.025em;line-height:1.42;margin:1.4em 0 0}
+.copy small{color:var(--secondary)}
+.wall{min-width:0}
+canvas{display:block;width:100%;aspect-ratio:1.34;touch-action:pan-y;cursor:crosshair}
+/* On wide screens the first view also scales with the window's height, so the
+   buttons stay in sight on short laptop windows (see also .hero-actions). */
+@media(min-width:801px){
+ nav{padding:min(24px,3vh) 0}
+ header{padding:min(4vw,4.6vh) 0}
+ h1{font-size:clamp(76px,16.6vh,min(10.5vw,168px))}
+ header p{margin-top:min(1.4em,2.8vh)}
+ .wall{width:100%;max-width:max(360px,68vh*1.34);justify-self:end}
+}
+
+/* Section layout */
+section{padding-bottom:var(--section-space)}
+.bar,.split,footer{border-top:1px solid var(--line)}
+.bar{justify-content:space-between;padding:var(--section-space) 0 clamp(32px,3.6vw,54px)}
+.split{display:grid;grid-template-columns:var(--section-columns);padding:var(--section-space) 0}
+.split p:first-child{margin-top:0}
+#leadership h3{font-size:clamp(1.85rem,2.75vw,3rem)}
+
+/* Project demos */
+.demo{display:grid;width:100%;position:relative}
+.demo img{grid-area:1/1;display:block;width:100%;aspect-ratio:709/529;object-fit:cover}
+.demo img[hidden],.toggle .play,.toggle.paused .pause{display:none}
+.toggle.paused .play{display:block}
+.toggle{position:absolute;z-index:2;left:16px;bottom:16px;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:#101112e8;color:var(--ink);box-shadow:0 1px 6px #0004}
+.toggle:hover,.toggle:focus-visible{background:var(--accent);color:var(--bg)}
+.archive{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(28px,3vw,44px)}
+article:not([hidden]){display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:min(2.8vw,44px);align-items:start}
+article small{color:var(--accent);margin-bottom:14px}
+article p{font-size:1.07rem;color:#d4d4d4}
+article .project-tools{color:var(--secondary);font:500 .875rem/1.75 var(--mono);margin:1.3rem 0 0}
+.project-tools span{color:#888888;padding-inline:.16em}
+
+/* Footer */
+footer{padding:var(--section-space) 0;position:relative}
+footer h2{font-size:min(13vw,190px);color:var(--accent)}
+footer p{max-width:min(60ch,100% - 22vw)}
+footer div{flex-wrap:wrap;gap:14px 30px;margin-top:35px}
+footer a,.split a{text-decoration:underline;text-underline-offset:5px;font-weight:600}
+footer a:last-child{margin-left:auto}
+/* The smiley returns at the end. He says hello, watches the pointer (site.js)
+   and changes expression for each contact link. */
+.signoff{position:absolute;right:0;top:var(--section-space);width:min(18.5vw,230px);height:auto;pointer-events:none}
+.signoff path{fill:var(--bg)}
+.signoff .face{fill:var(--accent)}
+.signoff .look{transform:translate(var(--look-x,0px),var(--look-y,0px))}
+.signoff .extra{visibility:hidden}
+footer:has([href^="mailto:"]:is(:hover,:focus-visible)) .eye,
+footer:has([href*="linkedin.com"]:is(:hover,:focus-visible)) .look path,
+footer:has([href*="github.com"]:is(:hover,:focus-visible)) .look path{visibility:hidden}
+footer:has([href^="mailto:"]:is(:hover,:focus-visible)) .wink,
+footer:has([href*="linkedin.com"]:is(:hover,:focus-visible)) .shades,
+footer:has([href*="github.com"]:is(:hover,:focus-visible)) .glasses{visibility:visible}
+
+/* Smaller screens */
+@media(max-width:1100px){
+ article:not([hidden]){grid-template-columns:1fr;gap:25px}
+}
+@media(max-width:800px){
+ :root{--section-columns:1fr}
+ nav{padding:18px 0}
+ .brand{font-size:1.12rem;gap:8px}
+ .contact{padding:8px 15px}
+ header{grid-template-columns:1fr;padding:40px 0;gap:25px}
+ header p{margin-top:24px}
+ h1{font-size:min(21vw,125px)}
+ .copy small{font-size:.8rem}
+ .split{gap:36px}
+ footer a:last-child{margin-left:0;flex-basis:100%}
+ footer p{max-width:60ch}
+ .signoff{width:15.5vw;margin-top:-1.7vw}
+}
+/* Below this the links no longer fit beside the name, so they take a second row. */
+@media(max-width:600px){
+ nav{flex-wrap:wrap;gap:16px 28px}
+ nav:before{content:'';flex-basis:100%;margin-top:-16px}
+ .brand{order:-2}
+ .contact{order:-1}
+}
+@media(max-width:520px){
+ .brand{font-size:1rem}
+ .contact{font-size:.89rem;padding:8px 11px}
+}
+@media(max-width:380px){
+ nav{gap:12px 24px}
+ nav:before{margin-top:-12px}
+ .brand{font-size:.94rem}
+ .brand i{width:24px;height:24px}
+ .contact{padding:8px}
+}
+
+/* Motion */
+@media (prefers-reduced-motion:no-preference){
+ html{scroll-behavior:smooth}
+ @keyframes rise{
+  from{opacity:.2;transform:translateY(16px)}
+  to{opacity:1;transform:translateY(0)}
+ }
+ @keyframes quarter-turn{
+  0%,89%{rotate:0deg}
+  100%{rotate:90deg}
+ }
+ @keyframes switch-project{
+  from{opacity:.4;transform:translateX(9px)}
+  to{opacity:1;transform:translateX(0)}
+ }
+ .brand i{animation:quarter-turn 9s cubic-bezier(.65,0,.22,1) infinite;transition:scale .25s}
+ .arrived,.copy>*{animation:rise .55s cubic-bezier(.2,.7,.2,1) backwards}
+ .copy h1,.archive.arrived,footer p.arrived{animation-delay:65ms}
+ .copy p,footer div.arrived{animation-delay:130ms}
+ .split>div>p.arrived{animation-delay:75ms}
+ .archive article:not([hidden]){animation:switch-project .32s ease-out}
+ a,.menu button,.toggle{transition:color .2s,background-color .22s,box-shadow .25s,transform .24s}
+ .toggle:active,.contact:active{transform:scale(.94)}
+ @media(hover:hover){
+  .brand:hover i{scale:1.16}
+  nav a:not(.brand):hover{transform:translateY(-2px)}
+  nav a:not(.brand,.contact){position:relative}
+  nav a:not(.brand,.contact)::after{
+   content:'';position:absolute;inset:auto 0 -4px;height:2px;background:var(--accent);
+   transform:scaleX(0);transform-origin:left;transition:transform .22s ease-out
+  }
+  nav a:not(.brand,.contact):hover::after{transform:scaleX(1)}
+ }
+}
+
+/* Each word keeps its own baseline as the letters move. */
+h1 b{display:block;width:fit-content;font-weight:inherit;white-space:nowrap}
+h1 b:last-child{color:var(--accent)}
+h1 i{display:inline-block;font-style:normal;transform-origin:50% 86%}
+@media(prefers-reduced-motion:no-preference){
+ @keyframes assemble{
+  0%{transform:perspective(480px) translateY(.65em) rotateX(-92deg) scale(.65);color:var(--accent);opacity:0}
+  10%{opacity:0}
+  65%{transform:perspective(480px) translateY(-.075em) rotateX(17deg) scale(1.04);opacity:1}
+  100%{transform:none}
+ }
+ .copy h1{animation:none}
+ h1 i{animation:assemble .64s cubic-bezier(.2,.8,.22,1) calc(var(--n)*39ms) backwards}
+ .copy p{animation-delay:.46s}
+ @keyframes echo{
+  0%{opacity:.2;transform:translateY(46px) skewX(-15deg);text-shadow:-.12em .22em #c0fc3866,-.24em .44em #c0fc3822}
+  60%{opacity:1;transform:translateY(-4px) skewX(3deg);text-shadow:.04em -.05em #c0fc3855}
+  100%{transform:none;text-shadow:0 0 transparent}
+ }
+ .bar.arrived h2,.split h2.arrived,footer h2.arrived{animation:echo .83s cubic-bezier(.18,.82,.26,1) backwards}
+ .jobs .role.arrived b{animation:switch-project .52s ease-out backwards;animation-delay:calc(var(--row,0)*65ms)}
+
+ @keyframes unfold{
+  from{transform:perspective(550px) rotateX(-65deg) translateY(20px);opacity:.2}
+  to{transform:none;opacity:1}
+ }
+ .archive.arrived .menu button{transform-origin:top;animation:unfold .54s cubic-bezier(.18,.87,.23,1) calc(var(--row,0)*78ms) backwards}
+ .pixel-wipe{position:absolute;z-index:1;inset:0;display:grid;grid-template-columns:repeat(12,1fr);grid-template-rows:repeat(9,1fr);pointer-events:none;overflow:hidden}
+ .pixel-wipe i{background:var(--bg);animation:dissolve .3s ease-in var(--delay) both}
+ @keyframes dissolve{
+  0%{transform:scale(1.06)}
+  38%{background:var(--tile);transform:scale(.89)}
+  100%{transform:scale(0)}
+ }
+ .spark{position:fixed;z-index:20;pointer-events:none;background:var(--accent);width:7px;height:7px}
+ @media(hover:hover){
+
+  .toggle:hover{transform:scale(1.13) rotate(-8deg)}
+  .contact:hover{transform:translateY(-3px) rotate(-3deg);box-shadow:4px 5px var(--accent)}
+ }
+ @supports(animation-timeline:view()){
+  @keyframes drift{to{translate:var(--shift) 0;opacity:.28}}
+  header{view-timeline:--hero block}
+  h1 b{--shift:-6vw;animation:drift linear both;animation-timeline:--hero;animation-range:exit 5% exit 85%}
+  h1 b:nth-child(2){--shift:5vw}
+  h1 b:last-child{--shift:-4vw}
+ }
+}
+
+@media(prefers-reduced-motion:reduce){.pixel-wipe,.spark{display:none}}
+@media(prefers-reduced-motion:no-preference){
+ @keyframes hello{
+  0%{opacity:0;transform:translateY(45%) scale(.7)}
+  45%{opacity:1;transform:translateY(-9%) scale(1.04,.98)}
+  68%{transform:translateY(3%) scale(1.03,.95)}
+  84%{transform:translateY(-2%)}
+  100%{opacity:1;transform:none}
+ }
+ @keyframes hello-blink{50%{transform:scaleY(.12)}}
+ .signoff{transition:rotate .25s ease-out}
+ .signoff .look{transition:transform .14s ease-out}
+ .signoff .eyes{transform-box:fill-box;transform-origin:center}
+ .signoff.waiting{opacity:0}
+ .signoff.hello{animation:hello .75s ease-out backwards}
+ .signoff.hello .eyes{animation:hello-blink .2s ease 1s 2,blink 5.5s ease 3s infinite}
+ footer:has(div a:not(:last-child):is(:hover,:focus-visible)) .signoff{rotate:-6deg}
+}
+footer a:not(:last-child){display:inline-flex;align-items:center;gap:.55rem}
+footer a svg{flex:none}
+
+/* Toolkit */
+.skills,.jobs,.skill>div,#experience>div{min-width:0}
+#about{grid-template-columns:minmax(0,1fr);gap:clamp(36px,4.2vw,64px)}
+.skills{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(28px,4vw,64px)}
+.skill svg{margin-bottom:18px}
+.skill svg{color:var(--accent);width:48px;height:auto}
+.skill p{margin:14px 0;color:#dedede}
+.skills-list{font:500 .91rem/1.85 var(--mono);color:var(--secondary);text-wrap:pretty}
+.skill:hover h3{color:var(--accent)}
+@media(max-width:800px){
+ .skills{grid-template-columns:minmax(0,1fr);gap:0}
+ .skill{display:grid;grid-template-columns:44px minmax(0,1fr);gap:0 14px;align-items:center}
+ .skill+.skill{margin-top:32px;border-top:1px solid var(--line);padding-top:34px}
+ .skill>div{display:contents}
+ .skill svg{width:40px;margin:0}
+ .skill h3{font-size:clamp(1.8rem,8vw,2.6rem)}
+ .skill p,.skills-list{grid-column:1/-1}
+}
+
+/* Career timeline */
+.jobs{position:relative;padding-left:34px;margin-bottom:40px;--rail:6px}
+.jobs::before,.jobs::after{content:'';position:absolute;left:var(--rail);top:var(--start,0px);width:2px;height:var(--length,100%);background:var(--line);pointer-events:none}
+.jobs::after{background:var(--accent);transform-origin:top;transform:scaleY(var(--progress,1))}
+.jobs h3{font:750 clamp(1.65rem,2.3vw,2.2rem)/1.2 DM;letter-spacing:-.04em;text-transform:none;margin:52px 0 10px}
+.jobs span{font:500 .875rem/1.6 var(--mono);color:#a3a3a3}
+.jobs .role{position:relative;border-bottom:1px solid var(--line)}
+.jobs .role i{content:'';position:absolute;z-index:1;top:23px;left:-32px;width:10px;height:10px;background:var(--accent);box-shadow:0 0 0 4px var(--bg)}
+.jobs .role.current i{width:12px;height:12px;top:22px;left:-33px}
+.role-head{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:3px 15px;padding:15px 0}
+.jobs .role b{font-size:clamp(1.05rem,1.38vw,1.3rem);font-weight:550;line-height:1.45}
+.jobs .role p{font-size:1.03rem;line-height:1.6;color:#cdcdcd;margin:0;padding:2px 26px 26px 0}
+@media(max-width:650px){
+ .jobs{padding-left:26px}
+ .role-head{display:grid;justify-content:start}
+ .jobs .role i{left:-24px}
+ .jobs .role.current i{left:-25px}
+ .jobs .role p{padding-right:0}
+}
+@media(prefers-reduced-motion:no-preference){
+ .skill.arrived{animation-delay:calc(var(--order)*95ms)}
+ .skill h3,.skills-list{transition:color .24s,transform .3s}
+ .skill:hover .skills-list{color:var(--ink)}
+ .skill:hover h3{transform:translateX(4px)}
+ .skill svg path{transform-box:fill-box;transform-origin:center}
+ @keyframes sketch{25%{transform:translate(-3px,3px) rotate(-7deg)}60%{transform:translate(3px,-2px) rotate(5deg)}}
+ @keyframes bracket{50%{transform:translateX(var(--push))}}
+ @keyframes teammate{40%{transform:translateY(-3px)}}
+ .skill:first-child:is(:hover,:active) svg{animation:sketch .6s ease-in-out}
+ .skill:nth-child(2) path:first-child{--push:-2px}
+ .skill:nth-child(2) path:last-child{--push:2px}
+ .skill svg{overflow:visible}
+ .skill:nth-child(2):is(:hover,:active) path:not(:nth-child(2)){animation:bracket .56s ease}
+ .skill:last-child:is(:hover,:active) g{animation:teammate .5s ease}
+ .skill:last-child g:nth-child(2){animation-delay:.09s}
+ .skill:last-child g:last-child{animation-delay:.18s}
+ @keyframes beacon{0%,35%{box-shadow:0 0 0 4px var(--bg),0 0 0 4px #c0fc3870}85%,100%{box-shadow:0 0 0 4px var(--bg),0 0 0 12px #c0fc3800}}
+ .jobs h3:first-child+.current i{animation:beacon 3.5s ease-out infinite}
+}
+@media(prefers-reduced-motion:reduce){.jobs::after{transform:none}}
+
+
+/* Project tabs: a pixel icon for each project; the current one lights up. */
+.menu{display:flex;justify-content:space-between;gap:16px}
+.menu button{
+ display:flex;align-items:center;gap:clamp(9px,1vw,15px);min-height:48px;
+ color:#a3a5a6;font-weight:700;font-size:clamp(1rem,1.6vw,1.5rem);letter-spacing:-.035em;line-height:1.2;white-space:nowrap
+}
+.menu svg{width:clamp(26px,3vw,44px);flex:none;fill:#606365}
+.menu button[aria-pressed=true]{color:var(--ink)}
+.menu button[aria-pressed=true] svg{fill:var(--accent)}
+@media(hover:hover){
+ .menu button[aria-pressed=false]:hover{color:var(--ink)}
+ .menu button[aria-pressed=false]:hover svg{fill:#a3a5a6}
+}
+@media(prefers-reduced-motion:no-preference){
+ .menu svg{transition:transform .22s cubic-bezier(.2,.8,.2,1),fill .18s}
+ @media(hover:hover){.menu button[aria-pressed=false]:hover svg{transform:translateY(-3px)}}
+}
+@media(forced-colors:active){
+ .menu button[aria-pressed=true]{outline:2px solid Highlight}
+}
